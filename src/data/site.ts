@@ -29,6 +29,6 @@ export const profileItems = ['Organização','Gerenciamento de atividades','Comp
 
 export const certificates = [
   { title: 'Certificado Compeexi', image: '/certificates/certificado-compeexi.jpg', pdf: '/certificates/certificado-compeexi.pdf' },
-  { title: 'Certificado da Olimpíada Brasileira de História', image: '/certificates/certificado-olimpiada-brasileira-de-historia.jpg', pdf: '/certificates/certificado-olimpiada-brasileira-de-historia.pdf' },
-  { title: 'Certificado OBI', image: '/certificates/certificado-obi.jpg', pdf: '/certificates/certificado-obi.pdf' }
+  { title: 'Certificado da Olimpíada Brasileira de História', image: '/certificates/certificado-olimpiada-foto-corrigido.png', pdf: '/certificates/certificado-olimpiada-brasileira-de-historia.pdf' },
+  { title: 'Certificado OBI', image: '/certificates/certificado-obi-foto-corrigido.png', pdf: '/certificates/certificado-obi.pdf' }
 ] as const
