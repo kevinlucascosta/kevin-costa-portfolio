@@ -22,3 +22,15 @@
 .certificate-card img{object-fit:contain;background:var(--obsidian)}
 @media (max-width:640px){.floating>a{width:44px;height:44px}.floating{right:16px;bottom:max(16px,env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){.certificate-card{transition:none}.certificate-card:hover{transform:none}.certificate-trigger:hover img,.certificate-trigger:focus-visible img{transform:none}}
+
+/* Grafite palette from the supplied reference: seven neutral tones. */
+:root{--obsidian:#0E0E10;--charcoal:#232327;--slate:#3E3E45;--ash:#63636E;--concrete:#9A9AA6;--soft:#C9C9D2;--mist:#F2F2F5;--line:rgba(242,242,245,.16)}
+.portrait-frame{background:rgba(35,35,39,.4)}
+.education-card{background:linear-gradient(90deg,rgba(35,35,39,.72),rgba(35,35,39,.2))}
+.skill-card{background:rgba(62,62,69,.42)}
+.tool:hover{background:var(--slate)}
+.chip{border-color:rgba(242,242,245,.15)}
+.hero-orb{border-color:rgba(242,242,245,.08);color:rgba(242,242,245,.18)}
+.hero-orb:before,.hero-orb:after{border-color:rgba(242,242,245,.06)}
+.certificate-card{background:rgba(62,62,69,.36)}
+.certificate-modal{background:rgba(14,14,16,.82)}
