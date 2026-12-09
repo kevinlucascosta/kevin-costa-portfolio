@@ -2,6 +2,9 @@
 
 Portfólio pessoal em React, TypeScript e Vite. A experiência usa Framer Motion para revelações suaves, progresso de rolagem e microinterações, respeitando `prefers-reduced-motion`.
 
+Repositório: https://github.com/kevinlucascosta/kevin-costa-portfolio  
+Deploy: https://kevin-costa-portfolio.vercel.app/
+
 ## Rodar localmente
 
 ```bash
@@ -16,7 +19,7 @@ Para build de produção: `npm run build`. Para conferir o build: `npm run previ
 - Edite textos e links em `src/data/site.ts`.
 - Adicione projetos reais no array vazio de `src/data/projects.ts` usando os campos tipados no arquivo.
 - O array de projetos está vazio de propósito: nenhum card fictício é renderizado.
-- Os certificados fornecidos ficam em `public/certificates/`; as imagens de visualização foram giradas para corrigir a orientação e os PDFs originais continuam disponíveis para abertura.
+- Os certificados fornecidos ficam em `public/certificates/`; as imagens de visualização foram giradas para corrigir a orientação e os PDFs originais permanecem preservados na mesma pasta.
 - A logo fornecida da Skytech fica em `public/images/skytech-logo.png` e aparece apenas como link externo neutro, sem afirmar vínculo profissional.
 
 ## Fotografia
