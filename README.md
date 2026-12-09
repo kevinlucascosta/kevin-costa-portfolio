@@ -1,0 +1,36 @@
+# Kevin Costa — Portfólio
+
+Portfólio pessoal em React, TypeScript e Vite. A experiência usa Framer Motion para revelações suaves, progresso de rolagem e microinterações, respeitando `prefers-reduced-motion`.
+
+## Rodar localmente
+
+```bash
+npm install
+npm run dev
+```
+
+Para build de produção: `npm run build`. Para conferir o build: `npm run preview`.
+
+## Conteúdo e projetos
+
+- Edite textos e links em `src/data/site.ts`.
+- Adicione projetos reais no array vazio de `src/data/projects.ts` usando os campos tipados no arquivo.
+- O array de projetos está vazio de propósito: nenhum card fictício é renderizado.
+- Os certificados fornecidos ficam em `public/certificates/`; as imagens de visualização foram giradas para corrigir a orientação e os PDFs originais continuam disponíveis para abertura.
+- A logo fornecida da Skytech fica em `public/images/skytech-logo.png` e aparece apenas como link externo neutro, sem afirmar vínculo profissional.
+
+## Fotografia
+
+A foto original está em `public/images/original/kevin-costa-original.png`. Para trocar, substitua o arquivo mantendo o nome e atualize `width`/`height` em `src/main.tsx` se a proporção mudar. A imagem não recebe filtros, cortes ou alterações de composição.
+
+## Deploy na Vercel
+
+Importe o repositório na Vercel. O framework será detectado como Vite; o comando de build é `npm run build` e a pasta de saída é `dist`.
+
+## PENDENTES E CONFERÊNCIAS
+
+- Confirmar se o número de WhatsApp `+55 94 9166-7518` está correto: a parte local tem 8 dígitos, enquanto celulares brasileiros normalmente têm 9.
+- Confirmar se o título profissional deve permanecer “Técnico em Informática” ou mudar para “Estudante de Informática” até a conclusão do curso.
+- A logo oficial da Skytech foi adicionada conforme o arquivo fornecido; confirmar autorização de uso antes do deploy público.
+- `title` e `meta description` de SEO podem ser alterados posteriormente.
+- A fotografia foi incluída, preservada e usada sem alteração.
