@@ -20,6 +20,26 @@
 .floating .skytech-logo{display:block;width:36px;height:22px;object-fit:contain;object-position:center}
 .certificate-card img{object-fit:contain;background:var(--obsidian)}
 @media (max-width:640px){.floating>a{width:44px;height:44px}.floating{right:16px;bottom:max(16px,env(safe-area-inset-bottom))}}
+
+/* Compact certificate cards: constrain the grid and thumbnail area structurally. */
+.certificates-grid{grid-template-columns:repeat(3,minmax(0,290px));justify-content:center;align-items:start;gap:20px}
+.certificate-card{width:100%;height:auto;min-height:0;padding:10px;perspective:none}
+.certificate-card:hover{transform:translateY(-4px)}
+.certificate-trigger{text-align:center}
+.certificate-card img{width:100%;height:160px;aspect-ratio:auto;object-fit:contain;object-position:center;background:var(--obsidian)}
+.certificate-open{position:static;display:inline-flex;margin-top:10px;padding:7px 9px}
+.certificate-card h3{margin:12px 4px 4px;min-height:0}
+.certificate-modal{animation:certificate-modal-in .22s ease-out both}
+.certificate-modal-content{animation:certificate-modal-content-in .26s ease-out both}
+@keyframes certificate-modal-in{from{opacity:0}to{opacity:1}}
+@keyframes certificate-modal-content-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* All floating actions share one 56px hit area; the official Skytech favicon fills the fourth. */
+.floating>a{width:56px;height:56px;aspect-ratio:1}
+.floating .skytech-logo{display:block;width:34px;height:34px;object-fit:contain;object-position:center;border-radius:10px}
+@media (max-width:900px){.certificates-grid{grid-template-columns:repeat(2,minmax(0,290px))}}
+@media (max-width:640px){.certificates-grid{grid-template-columns:minmax(0,290px);gap:16px}.floating>a{width:56px;height:56px}.floating{right:max(16px,env(safe-area-inset-right));gap:8px}}
+@media (prefers-reduced-motion:reduce){.certificate-modal,.certificate-modal-content{animation:none}.certificate-card:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){.certificate-card{transition:none}.certificate-card:hover{transform:none}.certificate-trigger:hover img,.certificate-trigger:focus-visible img{transform:none}}
 
 /* Grafite palette from the supplied reference: seven neutral tones. */
