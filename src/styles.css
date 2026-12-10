@@ -57,3 +57,86 @@
 .tool:hover{background:transparent}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .contact-links a,.footer-right a,.footer-nav a,.text-link{min-height:44px;padding-block:12px;align-items:center}
+
+/* Isolated interaction layer: rounded surfaces, white glow and independent 3D lift. */
+:root {
+  --surface-lift-duration: 180ms;
+  --surface-lift-easing: cubic-bezier(.22, 1, .36, 1);
+  --surface-glow: 0 0 0 1px rgba(255,255,255,.36), 0 8px 24px rgba(255,255,255,.14);
+}
+
+:is(.education-card, .skill-card, .tool, .profile-item, .certificate-card,
+    .contact-panel, .skytech-panel, .portrait-frame,
+    button, .button, .text-link, .certificate-pdf-link, .skytech-panel > a,
+    .contact-links > a, .floating > a, .nav > a, .footer-nav > a, .footer-right > a) {
+  --surface-base-shadow: 0 0 0 transparent;
+  border-radius: 14px;
+  transition: translate var(--surface-lift-duration) var(--surface-lift-easing),
+              rotate var(--surface-lift-duration) var(--surface-lift-easing);
+}
+
+.portrait-frame.portrait-frame { --surface-base-shadow: 0 22px 90px rgba(0,0,0,.28); }
+.floating > a {
+  --surface-base-shadow: 0 8px 20px rgba(0,0,0,.2);
+  border-radius: 50%;
+}
+.certificate-close.certificate-close { border-radius: 50%; }
+.certificate-trigger.certificate-trigger { border-radius: 8px; }
+
+/* Replace legacy hover transforms without overriding Framer's inline transforms. */
+.button:hover, .button:focus-visible, .skill-card:hover,
+.certificate-card:hover, .floating > a:hover, .floating > a:focus-visible,
+.portrait-frame:hover img, .certificate-trigger:hover img,
+.certificate-trigger:focus-visible img { transform: none; }
+.certificate-card:hover { box-shadow: var(--surface-base-shadow); }
+
+:is(.education-card, .skill-card, .tool, .profile-item, .certificate-card,
+    .contact-panel, .skytech-panel, .portrait-frame,
+    button, .button, .text-link, .certificate-pdf-link, .skytech-panel > a,
+    .contact-links > a, .floating > a, .nav > a, .footer-nav > a, .footer-right > a):focus-visible,
+:is(.certificate-card, .contact-panel, .skytech-panel):has(:focus-visible) {
+  box-shadow: var(--surface-base-shadow), var(--surface-glow);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.education-card, .skill-card, .tool, .profile-item, .certificate-card,
+      .contact-panel, .skytech-panel, .portrait-frame,
+      button, .button, .text-link, .certificate-pdf-link, .skytech-panel > a,
+      .contact-links > a, .floating > a, .nav > a, .footer-nav > a, .footer-right > a):hover {
+    box-shadow: var(--surface-base-shadow), var(--surface-glow);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.education-card, .skill-card, .tool, .profile-item, .certificate-card,
+      .contact-panel, .skytech-panel, .portrait-frame,
+      button, .button, .text-link, .certificate-pdf-link, .skytech-panel > a,
+      .contact-links > a, .floating > a, .nav > a, .footer-nav > a, .footer-right > a):hover {
+    translate: 0 -4px;
+    rotate: x 2deg;
+  }
+
+  /* A nested control follows its card: never add a second displacement. */
+  :is(.certificate-card, .contact-panel, .skytech-panel):hover
+  :is(button, .button, a) { translate: none; rotate: none; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .floating > a:hover:not(:focus-visible) .floating-label { opacity: 0; }
+  .skill-card:hover { border-color: var(--line); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.education-card, .skill-card, .tool, .profile-item, .certificate-card,
+      .contact-panel, .skytech-panel, .portrait-frame,
+      button, .button, .text-link, .certificate-pdf-link, .skytech-panel > a,
+      .contact-links > a, .floating > a, .nav > a, .footer-nav > a, .footer-right > a) {
+    translate: none;
+    rotate: none;
+    transition: none;
+  }
+  .button:hover, .button:focus-visible, .skill-card:hover,
+  .certificate-card:hover, .floating > a:hover, .floating > a:focus-visible,
+  .portrait-frame:hover img, .certificate-trigger:hover img,
+  .certificate-trigger:focus-visible img { transform: none; transition: none; }
+}
