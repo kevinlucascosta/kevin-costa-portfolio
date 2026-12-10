@@ -17,6 +17,13 @@ export const site = {
   }
 } as const
 
+export const projects = [
+  { title: 'KCM — Client First Devs', description: 'Site de apresentação dos serviços de desenvolvimento web da equipe KCM.', href: 'https://client-first-devs.vercel.app/' },
+  { title: 'Milhas Rotadas', description: 'Plataforma de apresentação de um curso sobre estratégias para acumular e utilizar milhas.', href: 'https://lary-milhas-rotadas.vercel.app/' },
+  { title: 'Cifra de César', description: 'Projeto educativo e interativo para aprender sobre a cifra de César e testar a criptografia e a descriptografia de mensagens.', href: 'https://caesar-kcm.vercel.app/' },
+  { title: 'KCM — Tecnologia feita para você', description: 'Site institucional da equipe KCM, com informações sobre os serviços, o processo de trabalho e projetos desenvolvidos.', href: 'https://bold-gibbon-flip.vercel.app/' }
+] as const
+
 export const skillGroups = [
   { title: 'Desenvolvimento e programação', copy: 'Trabalho com Python, HTML5, CSS3 e JavaScript, em programação web e projetos pessoais.', items: ['Python', 'HTML5', 'CSS3', 'JavaScript', 'Programação web', 'Desenvolvimento de projetos pessoais'], icon: 'code' },
   { title: 'Infraestrutura e suporte técnico', copy: 'Atuo com manutenção de computadores, diagnóstico e resolução de problemas, cabeamento de redes e conhecimentos de infraestrutura de TI.', items: ['Manutenção de computadores', 'Diagnóstico e resolução de problemas', 'Cabeamento de redes', 'Conhecimentos de infraestrutura de TI'], icon: 'server' },
@@ -25,7 +32,12 @@ export const skillGroups = [
   { title: 'Versionamento', copy: 'Uso o GitHub para versionar e organizar meu código.', items: ['GitHub'], icon: 'git' }
 ] as const
 
-export const profileItems = ['Organização','Gerenciamento de atividades','Comprometimento','Foco e concentração','Dedicação na execução de tarefas','Interesse em tecnologia','Facilidade de aprendizado','Interesse em resolução de problemas','Busca por desenvolvimento profissional'] as const
+export const profileItems = [
+  { title: 'Organização', copy: 'Estruturo atividades e projetos para acompanhar cada etapa com clareza.' },
+  { title: 'Comprometimento', copy: 'Assumo as atividades com responsabilidade e atenção à qualidade.' },
+  { title: 'Aprendizado contínuo', copy: 'Busco aprimorar meus conhecimentos em tecnologia e desenvolvimento.' },
+  { title: 'Resolução de problemas', copy: 'Tenho interesse em entender problemas e buscar soluções tecnológicas.' }
+] as const
 
 export const certificates = [
   { title: 'Certificado Compeexi', image: '/certificates/certificado-compeexi.jpg', pdf: '/certificates/certificado-compeexi.pdf' },
