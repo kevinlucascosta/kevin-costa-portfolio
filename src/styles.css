@@ -47,6 +47,19 @@
 @media (max-width:640px){.floating{bottom:78px!important}}
 @media (min-width:641px) and (max-width:900px){.floating{bottom:78px}}
 
+/* Compact footer navigation: the three-line control opens the complete section list. */
+.app { padding-bottom: 0; }
+.footer-menu-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--ash); border-radius: 14px; background: transparent; color: var(--mist); cursor: pointer; }
+.footer-nav { display: none; }
+.footer-nav.open { display: flex; }
+@media (max-width:900px) {
+  .footer-menu-toggle { position: fixed; left: 12px; bottom: 12px; z-index: 24; background: rgba(14,14,16,.94); backdrop-filter: blur(12px); }
+  .footer-nav { position: fixed; left: 12px; right: 12px; bottom: 68px; z-index: 24; display: none; flex-wrap: wrap; gap: 4px; padding: 8px; background: rgba(14,14,16,.96); border: 1px solid var(--line); border-radius: 14px; }
+  .footer-nav.open { display: flex; }
+  .footer-nav a { flex: 0 0 auto; min-height: 40px; padding: 10px 12px; white-space: nowrap; }
+  .floating { bottom: 16px !important; }
+}
+
 /* Brand colours stay recognizable without changing the shared interaction model. */
 .floating>a:nth-child(1){background:#25D366;border-color:#25D366;color:#151618}
 .floating>a:nth-child(2){background:#24292F;border-color:#62676B;color:#CED3D6}
