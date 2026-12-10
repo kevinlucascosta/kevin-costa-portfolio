@@ -63,6 +63,8 @@
 
 /* Single compact navigation control in the header. */
 .site-header .menu-toggle { display: grid; place-items: center; width: 44px; height: 44px; padding: 10px; border: 1px solid var(--ash); border-radius: 14px; cursor: pointer; }
+.site-header { position: sticky; top: 0; z-index: 40; background: rgba(14,14,16,.94); backdrop-filter: blur(12px); }
+.site-header .nav { left: auto; }
 .site-header .nav { display: none; position: absolute; top: calc(100% - 8px); right: 0; width: min(260px, calc(100vw - 32px)); padding: 14px; flex-direction: column; gap: 4px; background: rgba(14,14,16,.96); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.28); }
 .site-header .nav.open { display: flex; }
 .site-header .nav a { min-height: 44px; display: flex; align-items: center; padding: 10px 12px; border-radius: 10px; }
