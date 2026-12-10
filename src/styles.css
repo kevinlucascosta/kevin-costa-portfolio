@@ -61,6 +61,20 @@
   .floating { bottom: 16px !important; }
 }
 
+/* Single compact navigation control in the header. */
+.site-header .menu-toggle { display: grid; place-items: center; width: 44px; height: 44px; padding: 10px; border: 1px solid var(--ash); border-radius: 14px; cursor: pointer; }
+.site-header .nav { display: none; position: absolute; top: calc(100% - 8px); right: 0; width: min(260px, calc(100vw - 32px)); padding: 14px; flex-direction: column; gap: 4px; background: rgba(14,14,16,.96); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.28); }
+.site-header .nav.open { display: flex; }
+.site-header .nav a { min-height: 44px; display: flex; align-items: center; padding: 10px 12px; border-radius: 10px; }
+.site-header .nav a:hover, .site-header .nav a:focus-visible { background: var(--charcoal); }
+.app .footer-nav, .app .footer-menu-toggle { display: none !important; }
+.floating .back-to-top { background: var(--charcoal) !important; color: var(--mist) !important; border-color: var(--ash) !important; }
+.floating > a:nth-child(2) { background: #25D366; border-color: #25D366; color: #151618; }
+.floating > a:nth-child(3) { background: #24292F; border-color: #62676B; color: #CED3D6; }
+.floating > a:nth-child(4) { background: linear-gradient(135deg,#405DE6 0%,#833AB4 42%,#E1306C 72%,#FCAF45 100%); border-color: #C13584; color: #fff; }
+.floating > a:nth-child(5) { background: #151618; border-color: #CED3D6; color: #CED3D6; }
+@media (max-width:640px) { .site-header .nav { top: calc(100% - 4px); } }
+
 /* Brand colours stay recognizable without changing the shared interaction model. */
 .floating>a:nth-child(1){background:#25D366;border-color:#25D366;color:#151618}
 .floating>a:nth-child(2){background:#24292F;border-color:#62676B;color:#CED3D6}

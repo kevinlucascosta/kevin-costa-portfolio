@@ -1,7 +1,7 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { BriefcaseBusiness, Code2, Database, Github, Layers3, Menu, Server, X } from 'lucide-react'
+import { ArrowUp, BriefcaseBusiness, Code2, Database, Github, Layers3, Menu, Server, X } from 'lucide-react'
 import { SiCss, SiGithub, SiHtml5, SiInstagram, SiJavascript, SiPython, SiSupabase, SiTrello, SiVercel, SiWhatsapp } from '@icons-pack/react-simple-icons'
 import { site, skillGroups, profileItems, certificates, projects } from './data/site'
 import { ScrollReveal, ScrollText } from './components/ScrollReveal'
@@ -23,20 +23,15 @@ function ExternalLink({ href, children, className = '', ariaLabel, reveal = fals
 
 function App() {
   const [menuOpen, setMenuOpen] = React.useState(false)
-  const [footerMenuOpen, setFooterMenuOpen] = React.useState(false)
   const menuToggleRef = React.useRef<HTMLButtonElement>(null)
-  const footerMenuToggleRef = React.useRef<HTMLButtonElement>(null)
-  const footerNavigationRef = React.useRef<HTMLElement>(null)
   const [selectedCertificate, setSelectedCertificate] = React.useState<(typeof certificates)[number] | null>(null)
   const certificateCloseRef = React.useRef<HTMLButtonElement>(null)
   const certificateModalRef = React.useRef<HTMLDivElement>(null)
   const previousFocusRef = React.useRef<HTMLElement | null>(null)
   const { scrollYProgress } = useScroll()
   const orbY = useTransform(scrollYProgress, [0, 1], [0, -130])
-  const nav = [['Sobre mim','sobre'],['Formação','formacao'],['Habilidades','habilidades'],['Certificados','certificados'],['Projetos','projetos'],['Contato','contato']]
-  const footerNav = [['Sobre mim','sobre'],['Formação','formacao'],['Habilidades','habilidades'],['Ferramentas','ferramentas'],['Certificados','certificados'],['Projetos','projetos'],['Contato','contato']]
+  const nav = [['Sobre mim','sobre'],['Formação','formacao'],['Habilidades','habilidades'],['Ferramentas','ferramentas'],['Certificados','certificados'],['Projetos','projetos'],['Contato','contato']]
   const closeMenu = () => { setMenuOpen(false); requestAnimationFrame(() => menuToggleRef.current?.focus({ preventScroll: true })) }
-  const closeFooterMenu = () => { setFooterMenuOpen(false); requestAnimationFrame(() => footerMenuToggleRef.current?.focus({ preventScroll: true })) }
   const openCertificate = (certificate: (typeof certificates)[number]) => { previousFocusRef.current = document.activeElement as HTMLElement; setSelectedCertificate(certificate) }
   const closeCertificate = () => { setSelectedCertificate(null) }
   React.useEffect(() => {
@@ -57,12 +52,6 @@ function App() {
     return () => document.removeEventListener('keydown', onKeyDown)
   }, [selectedCertificate])
   React.useEffect(() => { document.body.style.overflow = selectedCertificate ? 'hidden' : ''; return () => { document.body.style.overflow = '' } }, [selectedCertificate])
-  React.useEffect(() => {
-    if (footerMenuOpen) requestAnimationFrame(() => footerNavigationRef.current?.querySelector<HTMLElement>('a')?.focus({ preventScroll: true }))
-    const onKeyDown = (event: KeyboardEvent) => { if (footerMenuOpen && event.key === 'Escape') { event.preventDefault(); closeFooterMenu() } }
-    document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
-  }, [footerMenuOpen])
   return <div className="app">
     <motion.div className="scroll-progress" style={{ scaleX: scrollYProgress }} />
     <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -78,9 +67,9 @@ function App() {
       <section className="section wrap" id="perfil"><SectionTitle index="08" eyebrow="MODO DE TRABALHO" title="Perfil profissional"/><div className="profile-grid">{profileItems.map((item)=><ScrollReveal surface key={item.title}><div className="profile-item"><ScrollReveal as="span" className="card-topic">PRINCÍPIO</ScrollReveal><ScrollReveal as="h3">{item.title}</ScrollReveal><ScrollReveal as="p">{item.copy}</ScrollReveal></div></ScrollReveal>)}</div></section>
       <section className="section contact wrap" id="contato"><ScrollReveal surface className="contact-panel"><div><ScrollReveal as="span" className="section-index">09</ScrollReveal><ScrollReveal as="p" className="eyebrow">ABERTURA</ScrollReveal><h2><ScrollText text={site.contactTitle} /></h2><p><ScrollText text={site.contactText} /></p></div><ExternalLink reveal href={site.links.whatsappUrl} className="button primary" ariaLabel="Conversar no WhatsApp com Kevin Costa, abre em nova aba">Conversar no WhatsApp</ExternalLink></ScrollReveal><ScrollReveal surface className="skytech-panel"><div><ScrollReveal as="span" className="eyebrow">LINK EXTERNO</ScrollReveal><ScrollReveal as="p">Skytech</ScrollReveal></div><ExternalLink reveal href={site.links.skytech} ariaLabel="Abrir site externo da Skytech, abre em nova aba"><img src="/images/skytech-logo.png" alt="Logotipo da Skytech" width="720" height="360" loading="lazy"/></ExternalLink></ScrollReveal><div className="contact-links"><ExternalLink reveal href={site.links.whatsappUrl}>WhatsApp</ExternalLink><ExternalLink reveal href={site.links.instagram}>Instagram</ExternalLink><ExternalLink reveal href={site.links.github}>GitHub</ExternalLink><ExternalLink reveal href={site.links.skytech}>Skytech</ExternalLink></div></section>
     </main>
-    <footer className="footer wrap"><div><a href="#top" className="brand"><span>KC</span><small>KEVIN COSTA</small></a><p>{site.professionalTitle}</p></div><button ref={footerMenuToggleRef} className="footer-menu-toggle" type="button" aria-expanded={footerMenuOpen} aria-controls="footer-navigation" aria-label={footerMenuOpen ? 'Fechar navegação do rodapé' : 'Abrir navegação do rodapé'} onClick={() => footerMenuOpen ? closeFooterMenu() : setFooterMenuOpen(true)}><Menu size={20} aria-hidden="true"/><span>Navegação</span></button><nav ref={footerNavigationRef} id="footer-navigation" className={footerMenuOpen ? 'footer-nav open' : 'footer-nav'} aria-label="Navegação do rodapé" hidden={!footerMenuOpen}>{footerNav.map(([label,id])=><a key={id} href={`#${id}`} onClick={closeFooterMenu}>{label}</a>)}</nav><div className="footer-right"><span>© {new Date().getFullYear()} Kevin Costa</span><a href="#top">Voltar ao topo</a></div></footer>
+    <footer className="footer wrap"><div><a href="#top" className="brand"><span>KC</span><small>KEVIN COSTA</small></a><p>{site.professionalTitle}</p></div><div className="footer-right"><span>© {new Date().getFullYear()} Kevin Costa</span><a href="#top">Voltar ao topo</a></div></footer>
     {selectedCertificate && <div className="certificate-modal" ref={certificateModalRef} role="dialog" aria-modal="true" aria-labelledby="certificate-modal-title" onClick={closeCertificate}><div className="certificate-modal-content" onClick={(event) => event.stopPropagation()}><h2 id="certificate-modal-title" className="sr-only">{selectedCertificate.title}</h2><button ref={certificateCloseRef} type="button" className="certificate-close" onClick={closeCertificate} aria-label="Fechar visualização"><X size={22}/></button><img src={selectedCertificate.image} alt={selectedCertificate.title} /></div></div>}
-    <nav className="floating" aria-label="Links rápidos"><ExternalLink href={site.links.whatsappUrl} ariaLabel="Abrir conversa no WhatsApp com Kevin Costa, abre em nova aba"><IconBrand icon={SiWhatsapp} label="WhatsApp"/></ExternalLink><ExternalLink href={site.links.github} ariaLabel="Abrir GitHub de Kevin Costa, abre em nova aba"><IconBrand icon={SiGithub} label="GitHub"/></ExternalLink><ExternalLink href={site.links.instagram} ariaLabel="Abrir Instagram de Kevin Costa, abre em nova aba"><IconBrand icon={SiInstagram} label="Instagram"/></ExternalLink><ExternalLink href={site.links.skytech} ariaLabel="Abrir Skytech, abre em nova aba"><picture><source type="image/avif" srcSet="/images/skytech-favicon-64.avif 1x, /images/skytech-favicon-128.avif 2x"/><source type="image/webp" srcSet="/images/skytech-favicon-64.webp 1x, /images/skytech-favicon-128.webp 2x"/><img className="skytech-logo" src="/images/skytech-favicon.png" alt="Skytech" width="34" height="34"/></picture><span className="floating-label">Skytech</span></ExternalLink></nav>
+    <nav className="floating" aria-label="Links rápidos"><a className="back-to-top" href="#top" aria-label="Voltar ao início"><ArrowUp size={18} aria-hidden="true"/></a><ExternalLink href={site.links.whatsappUrl} ariaLabel="Abrir conversa no WhatsApp com Kevin Costa, abre em nova aba"><IconBrand icon={SiWhatsapp} label="WhatsApp"/></ExternalLink><ExternalLink href={site.links.github} ariaLabel="Abrir GitHub de Kevin Costa, abre em nova aba"><IconBrand icon={SiGithub} label="GitHub"/></ExternalLink><ExternalLink href={site.links.instagram} ariaLabel="Abrir Instagram de Kevin Costa, abre em nova aba"><IconBrand icon={SiInstagram} label="Instagram"/></ExternalLink><ExternalLink href={site.links.skytech} ariaLabel="Abrir Skytech, abre em nova aba"><picture><source type="image/avif" srcSet="/images/skytech-favicon-64.avif 1x, /images/skytech-favicon-128.avif 2x"/><source type="image/webp" srcSet="/images/skytech-favicon-64.webp 1x, /images/skytech-favicon-128.webp 2x"/><img className="skytech-logo" src="/images/skytech-favicon.png" alt="Skytech" width="34" height="34"/></picture><span className="floating-label">Skytech</span></ExternalLink></nav>
   </div>
 }
 
