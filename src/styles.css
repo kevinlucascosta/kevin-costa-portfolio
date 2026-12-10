@@ -15,6 +15,15 @@
 .project-card p { max-width: 44ch; margin: 0; color: var(--concrete); font-size: 13px; line-height: 1.6; }
 .project-card .button { margin-top: auto; }
 .tools-grid .tool { padding: 24px; gap: 18px; }
+.tools-grid { border: 0; gap: 12px; }
+.tools-grid .tool { border: 1px solid var(--line); background: rgba(62,62,69,.24); }
+.tools-grid .tool:hover { background: rgba(62,62,69,.42); }
+.projects-grid > div { display: flex; }
+.projects-grid .project-card { height: 100%; }
+.certificates-grid { align-items: stretch; }
+.certificates-grid > div { display: flex; }
+.certificates-grid .certificate-card { display: flex; height: 100%; min-height: 270px; flex-direction: column; }
+.certificates-grid .certificate-card h3 { flex: 1; }
 @media (max-width: 640px) {
   .projects-grid { grid-template-columns: 1fr; margin-top: 36px; }
   .project-card { min-height: 220px; padding: 24px; }
