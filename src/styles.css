@@ -52,6 +52,7 @@
 .footer-menu-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--ash); border-radius: 14px; background: transparent; color: var(--mist); cursor: pointer; }
 .footer-nav { display: none; }
 .footer-nav.open { display: flex; }
+[hidden] { display: none !important; }
 @media (max-width:900px) {
   .footer-menu-toggle { position: fixed; left: 12px; bottom: 12px; z-index: 24; background: rgba(14,14,16,.94); backdrop-filter: blur(12px); }
   .footer-nav { position: fixed; left: 12px; right: 12px; bottom: 68px; z-index: 24; display: none; flex-wrap: wrap; gap: 4px; padding: 8px; background: rgba(14,14,16,.96); border: 1px solid var(--line); border-radius: 14px; }
