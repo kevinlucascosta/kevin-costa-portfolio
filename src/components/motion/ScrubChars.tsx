@@ -15,7 +15,7 @@ export function ScrubChars({ text, className = '' }: { text: string; className?:
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.35'] })
   const chars = graphemes(text)
-  return <span ref={ref} className={`scrub-chars ${className}`} aria-label={text}>
+  return <span ref={ref} className={`scrub-chars ${className}`} role="text" aria-label={text}>
     {chars.map((char, index) => {
       return <ScrubChar key={`${char}-${index}`} char={char} index={index} total={chars.length} progress={scrollYProgress} reduce={Boolean(reduce)} />
     })}

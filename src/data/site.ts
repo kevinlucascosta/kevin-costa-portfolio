@@ -9,6 +9,7 @@ export const site = {
   contactTitle: 'Vamos construir algo juntos?',
   contactText: 'Estou aberto a conhecer novas oportunidades, compartilhar conhecimentos, participar de projetos e desenvolver soluções através da tecnologia.',
   sections: { about: 'Sobre', education: 'Formação', skills: 'Habilidades', tools: 'Ferramentas', certificates: 'Certificados', projects: 'Projetos', profile: 'Perfil', contact: 'Contato' },
+  sectionTitles: { about: 'Sobre mim', education: 'Formação', skills: 'Habilidades', tools: 'Ferramentas', certificates: 'Certificados', projects: 'Meus Projetos', profile: 'Perfil profissional' },
   navigation: [['Sobre mim', 'sobre'], ['Formação', 'formacao'], ['Habilidades', 'habilidades'], ['Certificados', 'certificados'], ['Projetos', 'projetos'], ['Contato', 'contato']] as const,
   interests: ['Programação', 'Desenvolvimento web', 'Manutenção de computadores', 'Infraestrutura de redes', 'Organização de projetos de software'] as const,
   tools: ['Python', 'HTML5', 'CSS3', 'JavaScript', 'GitHub', 'Supabase', 'Vercel', 'Trello'] as const,
@@ -24,7 +25,7 @@ export const site = {
     'Busca por desenvolvimento profissional': 'Busca por desenvolvimento profissional: busco manter esse princípio nas atividades que assumo.'
   },
   ui: {
-    skipContent: 'Pular para o conteúdo', backToStart: 'Voltar ao início', openMenu: 'Abrir menu', closeMenu: 'Fechar menu',
+    skipContent: 'Pular para o conteúdo', backToStart: 'Voltar ao início', openMenu: 'Abrir menu', closeMenu: 'Fechar menu', photoAlt: 'Fotografia de Kevin Costa',
     institution: 'Instituto Federal do Pará (IFPA)', certificateExpand: 'Ampliar', closePreview: 'Fechar visualização', openOriginalPdf: 'Abrir PDF original', externalLinkSuffix: 'abre em nova aba', footerNav: 'Navegação do rodapé', skytech: 'Skytech', whatsapp: 'WhatsApp', github: 'GitHub', instagram: 'Instagram', heroTrajectory: 'Conhecer minha trajetória', heroProjects: 'Visualizar meus projetos', projectsAvailability: 'Todos os meus projetos pessoais estão disponíveis no meu GitHub.', exploreGithub: 'Explorar todos os projetos no GitHub', talkWhatsApp: 'Conversar no WhatsApp'
   },
   links: {

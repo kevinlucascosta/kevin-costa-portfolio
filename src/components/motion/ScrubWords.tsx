@@ -14,7 +14,7 @@ export function ScrubWords({ text, className = '' }: { text: string; className?:
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.35'] })
   const words = text.split(/(\s+)/)
-  return <span ref={ref} className={`scrub-words ${className}`} aria-label={text}>
+  return <span ref={ref} className={`scrub-words ${className}`} role="text" aria-label={text}>
     {words.map((part, index) => {
       if (/\s+/.test(part)) return <span key={`${part}-${index}`}>{part}</span>
       return <ScrubWord key={`${part}-${index}`} part={part} index={index} total={words.length} progress={scrollYProgress} reduce={Boolean(reduce)} />
