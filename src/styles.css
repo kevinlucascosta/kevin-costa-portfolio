@@ -250,8 +250,11 @@
 }
 .floating > a:nth-child(5) .skytech-logo {
   display: block;
-  width: 100%;
+  width: 148%;
   height: 100%;
-  object-fit: contain;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  transform: translateX(-16.2%);
   border-radius: 50%;
 }
