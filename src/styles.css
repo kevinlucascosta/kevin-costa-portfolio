@@ -100,9 +100,9 @@
 @keyframes certificate-modal-in{from{opacity:0}to{opacity:1}}
 @keyframes certificate-modal-content-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 
-/* All floating actions share one 56px hit area; the official Skytech favicon fills the fourth. */
+/* All floating actions share one 56px hit area; the Skytech wordmark stays contained in the fourth. */
 .floating>a{width:56px;height:56px;aspect-ratio:1}
-.floating .skytech-logo{display:block;width:34px;height:34px;object-fit:contain;object-position:center;border-radius:10px}
+.floating .skytech-logo{display:block;width:46px;height:30px;object-fit:contain;object-position:center;border-radius:0}
 @media (max-width:900px){.certificates-grid{grid-template-columns:repeat(2,minmax(0,290px))}}
 @media (max-width:640px){.certificates-grid{grid-template-columns:minmax(0,290px);gap:16px}.floating>a{width:56px;height:56px}.floating{right:max(16px,env(safe-area-inset-right));gap:8px}}
 @media (prefers-reduced-motion:reduce){.certificate-modal,.certificate-modal-content{animation:none}.certificate-card:hover{transform:none}}
